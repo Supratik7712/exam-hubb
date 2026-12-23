@@ -285,10 +285,10 @@ bunx vitest run
 ## 📈 SEO & Performance
 
 - Unique titles, descriptions and Open Graph tags per page
-- Router‑derived `sitemap.xml` + `robots.txt`; dashboards excluded from indexing
+- Router-derived `sitemap.xml` + `robots.txt`; dashboards excluded from indexing
 - Verified in Google Search Console
-- Hover/touch link preloading, short‑lived query caching, WebP hero image, deferred off‑screen rendering
-
+- **Cloudflare Integration:** Custom domain (`examhubb.online`) connected through Cloudflare for improved DNS resolution, optimized traffic routing, and enhanced website speed and performance.
+- Hover/touch link preloading, short-lived query caching, WebP hero image, deferred off-screen rendering
 ---
 
 ## 👨‍💻 Team
