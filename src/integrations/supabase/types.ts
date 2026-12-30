@@ -26,6 +26,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           body?: string
@@ -59,6 +60,7 @@ export type Database = {
           platform_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allow_teacher_requests?: boolean
           announcement?: string
@@ -88,6 +90,7 @@ export type Database = {
           selected_option: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer_text?: string
           attempt_id: string
@@ -131,15 +134,16 @@ export type Database = {
           actor_id: string | null
           created_at: string
           id: string
-          metadata: Json
+          metadata: NonNullable<Json>
           target_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target_id?: string | null
         }
         Update: {
@@ -147,7 +151,7 @@ export type Database = {
           actor_id?: string | null
           created_at?: string
           id?: string
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target_id?: string | null
         }
         Relationships: []
@@ -167,6 +171,7 @@ export type Database = {
           tab_switches: number
           total_marks: number
         }
+        ComputedFields: never
         Insert: {
           candidate_name?: string
           deadline: string
@@ -212,7 +217,7 @@ export type Database = {
           duration_minutes: number
           end_at: string | null
           id: string
-          settings: Json
+          settings: NonNullable<Json>
           start_at: string | null
           status: string
           subject: string
@@ -221,13 +226,14 @@ export type Database = {
           total_marks: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
           duration_minutes?: number
           end_at?: string | null
           id?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           start_at?: string | null
           status?: string
           subject: string
@@ -242,7 +248,7 @@ export type Database = {
           duration_minutes?: number
           end_at?: string | null
           id?: string
-          settings?: Json
+          settings?: NonNullable<Json>
           start_at?: string | null
           status?: string
           subject?: string
@@ -265,6 +271,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string
           attempt_id?: string | null
@@ -298,6 +305,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
@@ -326,6 +334,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code_hash: string
@@ -368,6 +377,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           account_status?: Database["public"]["Enums"]["account_status"]
           contact_number?: string | null
@@ -408,12 +418,13 @@ export type Database = {
           id: string
           marks: number
           model_answer: string
-          options: Json
+          options: NonNullable<Json>
           question_text: string
           question_type: string
           topic: string
           word_limit: number | null
         }
+        ComputedFields: never
         Insert: {
           approval_status?: string
           correct_answer: number
@@ -425,7 +436,7 @@ export type Database = {
           id?: string
           marks?: number
           model_answer?: string
-          options: Json
+          options: NonNullable<Json>
           question_text: string
           question_type: string
           topic?: string
@@ -442,7 +453,7 @@ export type Database = {
           id?: string
           marks?: number
           model_answer?: string
-          options?: Json
+          options?: NonNullable<Json>
           question_text?: string
           question_type?: string
           topic?: string
@@ -470,6 +481,7 @@ export type Database = {
           teacher_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -500,6 +512,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -519,12 +532,12 @@ export type Database = {
     Functions: {
       _finalize_attempt: { Args: { _attempt_id: string }; Returns: undefined }
       _finalize_expired: { Args: { _student: string }; Returns: undefined }
-      admin_activity: { Args: never; Returns: Json }
+      admin_activity: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_approve_teacher: { Args: { _user_id: string }; Returns: undefined }
       admin_delete_announcement: { Args: { _id: string }; Returns: undefined }
       admin_grant_admin: { Args: { _user_id: string }; Returns: undefined }
       admin_purge_user: { Args: { _user_id: string }; Returns: undefined }
-      admin_report: { Args: never; Returns: Json }
+      admin_report: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_save_announcement: {
         Args: {
           _audience: string
@@ -580,9 +593,15 @@ export type Database = {
         Args: { _action: string; _id: string }
         Returns: undefined
       }
-      mark_notifications_read: { Args: never; Returns: undefined }
+      mark_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       report_tab_switch: { Args: { _attempt_id: string }; Returns: Json }
-      request_teacher_access: { Args: never; Returns: undefined }
+      request_teacher_access: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       save_answer: {
         Args: {
           _attempt_id: string
@@ -604,10 +623,10 @@ export type Database = {
         Args: { _exam_id: string; _name: string; _roll: string }
         Returns: string
       }
-      student_certificates: { Args: never; Returns: Json }
-      student_exams: { Args: never; Returns: Json }
+      student_certificates: { Args: Record<PropertyKey, never>; Returns: Json }
+      student_exams: { Args: Record<PropertyKey, never>; Returns: Json }
       submit_attempt: { Args: { _attempt_id: string }; Returns: undefined }
-      teacher_live_attempts: { Args: never; Returns: Json }
+      teacher_live_attempts: { Args: Record<PropertyKey, never>; Returns: Json }
       verify_certificate: { Args: { _code: string }; Returns: Json }
       verify_phone_code: { Args: { _code_hash: string }; Returns: undefined }
     }
