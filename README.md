@@ -316,4 +316,4 @@ bunx vitest run
 
 ## 📄 License
 
-© 2026 ExamHubb. All rights reserved. Developed as an academic project for educational purposes.
+© 2027 ExamHubb. All rights reserved. Developed as an academic project for educational purposes.
